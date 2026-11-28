@@ -2,81 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Connect 4 Board</title>
-
-    <link rel="stylesheet" href="/bot/style.css" />
+    <meta http-equiv="refresh" content="0; url=../index.html" />
+    <title>Connect 4 Bot</title>
+    <script>
+      location.replace("../index.html");
+    </script>
   </head>
   <body>
-    <div class="board">
-      <div class="win-status"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-    </div>
-
-    <br />
-
-    <input
-      type="range"
-      name=""
-      id="time-slider"
-      min="1"
-      max="1000"
-      value="30"
-    />
-    <p id="bot-think-time-p">
-      Bot think time:
-      <br />
-      <input type="number" value="30" id="bot-think-time-input" />
-      <span id="bot-think-time-unit">milliseconds</span>
-    </p>
-
-    <br />
-
-    <script>
-      const packages = {};
-    </script>
-    <script src="/bot/bot.js"></script>
-    <script src="/bot/board.js"></script>
+    <p><a href="../index.html">Play Connect 4</a></p>
   </body>
 </html>

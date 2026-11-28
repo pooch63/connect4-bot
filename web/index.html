@@ -1,47 +1,139 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Connect 4 Bot</title>
-  <link rel="stylesheet" href="/style.css" />
-</head>
-<body>
-  <header class="header">
-    <h1>Connect 4 Bot</h1>
-    <p class="tagline">The bot born from defeat 🟡🔴</p>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connect 4 Bot</title>
+    <link rel="stylesheet" href="bot/style.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="info-drawer" id="info-drawer">
+      <div class="info-panel" id="info-panel" inert>
+        <p class="info-kicker">The bot born from defeat</p>
+        <h2>About</h2>
+        <p>
+          I made this bot in early 8th grade after losing our homeroom's Connect 4
+          tournament. My science teacher started making fun of me…
+          <br /><b>He had to pay.</b>
+        </p>
+        <h2>How it works</h2>
+        <p>
+          This is a simple Connect 4 bot that uses minimax. It stores the board
+          position in an array. Later, I tried a TypeScript version with 64-bit
+          integers (inspired by
+          <a href="http://blog.gamesolver.org/" target="_blank" rel="noopener noreferrer">Pascal Pons’ C++ version</a>),
+          but JavaScript only supports bitwise operations on 32-bit integers.
+        </p>
+        <p>
+          Arrays still seem to be the best option, and this bot beats all my
+          other JS/TS attempts. Enjoy!
+        </p>
+      </div>
+      <button
+        type="button"
+        class="info-tab"
+        id="info-toggle"
+        aria-expanded="false"
+        aria-controls="info-panel"
+      >
+        About
+      </button>
+    </div>
 
-  <main class="content">
-    <section class="section">
-      <h2 class="section-header">About</h2>
-      <p class="section-info">
-        I made this bot in early 8th grade after losing our homeroom's Connect 4
-        tournament. My science teacher started making fun of me…
-        <br /><b>He had to pay.</b>
-      </p>
-    </section>
+    <div class="board">
+      <div class="win-status"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+    </div>
 
-    <section class="section">
-      <h2 class="section-header">How it works</h2>
-      <p class="section-info">
-        This is a simple Connect 4 bot that uses minimax. It stores the board
-        position in an array. Later, I tried a TypeScript version with 64-bit
-        integers (inspired by
-        <a href="http://blog.gamesolver.org/" target="_blank">Pascal Pons’ C++ version</a>),
-        but JavaScript only supports bitwise operations on 32-bit integers.
-        <br /><br />
-        Arrays still seem to be the best option, and this bot beats all my
-        other JS/TS attempts. Enjoy!
-      </p>
-    </section>
+    <br />
 
-    <section class="section try">
-      <h2 class="section-header">Try it out</h2>
-      <p class="section-info">
-        <a class="button" href="/bot">See the max thinking time you can beat it at</a>
-      </p>
-    </section>
-  </main>
-</body>
+    <input
+      type="range"
+      name=""
+      id="time-slider"
+      min="1"
+      max="1000"
+      value="30"
+    />
+    <p id="bot-think-time-p">
+      Bot think time:
+      <br />
+      <input type="number" value="30" id="bot-think-time-input" />
+      <span id="bot-think-time-unit">milliseconds</span>
+    </p>
+
+    <script>
+      const drawer = document.getElementById("info-drawer");
+      const panel = document.getElementById("info-panel");
+      const toggle = document.getElementById("info-toggle");
+
+      function setInfoOpen(open) {
+        drawer.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.textContent = open ? "Close" : "About";
+        panel.inert = !open;
+      }
+
+      toggle.addEventListener("click", () => {
+        setInfoOpen(!drawer.classList.contains("open"));
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") setInfoOpen(false);
+      });
+    </script>
+
+    <script>
+      const packages = {};
+    </script>
+    <script src="bot/bot.js"></script>
+    <script src="bot/board.js"></script>
+  </body>
 </html>
